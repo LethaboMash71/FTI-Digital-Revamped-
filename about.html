@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — FTI Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Page Hero ─────────────────────────────────────────── */
+    .page-hero { position: relative; z-index: 1; padding: 100px 32px 72px; max-width: 1280px; margin: auto; }
+    .page-hero-content { max-width: 700px; }
+    .hero-rule { height: 1px; margin-top: 64px; background: linear-gradient(to right, var(--blue-dark), transparent); }
+
+    /* ── Story Section ─────────────────────────────────────── */
+    .story-section { position: relative; z-index: 1; padding: 80px 0; }
+    .story-inner { max-width: 1280px; margin: auto; padding: 0 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .story-image {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border); min-height: 400px;
+    }
+    .story-image img { width: 100%; height: 100%; object-fit: cover; }
+    .story-image-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: rgba(7,9,15,0.85); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+    }
+    .badge-dot { width: 10px; height: 10px; background: #4ade80; border-radius: 50%; animation: pulse-dot 2s ease infinite; }
+    .badge-text { font-size: 0.85rem; font-weight: 600; }
+    .badge-sub { font-size: 0.75rem; color: var(--text-mid); }
+    .story-content { }
+    .story-content h2 { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3.5vw, 2.8rem); letter-spacing: -0.02em; margin-bottom: 20px; line-height: 1.12; }
+    .story-content h2 em { font-style: normal; color: var(--blue); }
+    .story-content p { color: var(--text-mid); line-height: 1.8; margin-bottom: 16px; }
+
+    /* ── Values Section ────────────────────────────────────── */
+    .values-section { background: var(--surface); border-top: 1px solid var(--border); position: relative; z-index: 1; padding: 100px 0; }
+    .values-inner { max-width: 1280px; margin: auto; padding: 0 32px; }
+    .values-header { margin-bottom: 64px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .value-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px;
+      transition: all var(--t) var(--ease); position: relative;
+    }
+    .value-card:hover { border-color: var(--border-mid); transform: translateY(-4px); }
+    .value-icon {
+      width: 52px; height: 52px; border: 1px solid var(--border);
+      border-radius: var(--radius); display: grid; place-items: center;
+      color: var(--blue); font-size: 1.2rem; margin-bottom: 22px;
+      transition: all var(--t) var(--ease);
+    }
+    .value-card:hover .value-icon { background: var(--blue-glow2); border-color: var(--blue); }
+    .value-card h3 { font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin-bottom: 10px; }
+    .value-card p { color: var(--text-mid); font-size: 0.9rem; line-height: 1.72; }
+
+
+
+    /* ── Industries ────────────────────────────────────────── */
+    .industries-section { background: var(--surface); border-top: 1px solid var(--border); padding: 100px 0; position: relative; z-index: 1; }
+    .industries-inner { max-width: 1280px; margin: auto; padding: 0 32px; }
+    .industries-header { margin-bottom: 64px; }
+    .industries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); }
+    .ind-card {
+      background: var(--surface); padding: 36px;
+      position: relative; overflow: hidden;
+      transition: background var(--t) var(--ease);
+    }
+    .ind-card:hover { background: var(--surface2); }
+    .ind-icon { font-size: 1.8rem; color: var(--blue); margin-bottom: 16px; display: block; opacity: 0.7; transition: opacity var(--t); }
+    .ind-card:hover .ind-icon { opacity: 1; }
+    .ind-card h4 { font-family: var(--display); font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+    .ind-card p { color: var(--text-mid); font-size: 0.875rem; line-height: 1.65; }
+
+    /* ── CTA Strip ─────────────────────────────────────────── */
+    .cta-strip { border-top: 1px solid var(--border); position: relative; z-index: 1; padding: 72px 0; }
+    .cta-strip-inner { max-width: 1280px; margin: auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .cta-strip-inner h3 { font-family: var(--display); font-weight: 800; font-size: 1.8rem; letter-spacing: -0.02em; }
+    .cta-strip-inner h3 em { font-style: normal; color: var(--blue); }
+
+    @media (max-width: 1024px) {
+      .industries-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .story-inner { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: 1fr; }
+      .cta-strip-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-box">FTI</div>
+      <span class="logo-text">FTI <span>Digital</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html" class="nav-cta">Contact Us</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+</header>
+
+<main>
+  <div class="page-hero">
+    <div class="page-hero-content reveal">
+      <span class="eyebrow">About FTI Digital</span>
+      <h1 class="section-title">We build digital<br><em>experiences that last.</em></h1>
+      <p class="section-sub">A passionate team of professionals in Johannesburg — united by a love for great design, clean code, and results that actually matter to our clients.</p>
+    </div>
+    <div class="hero-rule"></div>
+  </div>
+
+  <!-- Story -->
+  <section class="story-section">
+    <div class="story-inner">
+      <div class="story-image reveal">
+        <img src="img/Boardroom2.jpeg" alt="FTI Digital team at work">
+        <div class="story-image-badge">
+          <div class="badge-dot"></div>
+          <div>
+            <div class="badge-text">Open for Projects</div>
+            <div class="badge-sub">Responding within 24h</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-content reveal reveal-delay-2">
+        <span class="eyebrow">Our Story</span>
+        <h2>Born from a <em>shared passion</em> for digital craft.</h2>
+        <p>FTI Digital began in 2025 as a small team of passionate technologists and creatives who saw a clear gap — businesses needed a digital partner that genuinely understood their goals, not just one that built websites and disappeared.</p>
+        <p>We've grown into a full-service digital agency helping clients across South Africa achieve their online ambitions through web development, design, marketing, and cloud solutions. Every project we take on is treated as if it were our own business on the line.</p>
+        <p>Our journey is defined by innovation, collaboration, and a relentless focus on delivering real value. We're proud to be the team our clients trust when it matters most.</p>
+        <div style="margin-top:32px">
+          <a href="contact.html" class="btn btn-primary">Work With Us <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values-section">
+    <div class="values-inner">
+      <div class="values-header reveal">
+        <span class="eyebrow">What Drives Us</span>
+        <h2 class="section-title">Our core <em>values.</em></h2>
+        <p class="section-sub">These aren't just words on a wall. They guide every decision, every project, every client relationship.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Innovation</h3>
+          <p>We embrace creativity and forward-thinking to deliver solutions that push the boundaries of what's possible — adopting emerging technologies before our clients have to ask.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-1">
+          <div class="value-icon"><i class="fas fa-handshake"></i></div>
+          <h3>Integrity</h3>
+          <p>Honesty and transparency in all our dealings. We build trust through ethical practices, realistic timelines, and communication that doesn't hide the hard truths.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-2">
+          <div class="value-icon"><i class="fas fa-users"></i></div>
+          <h3>Collaboration</h3>
+          <p>We believe the best work happens when teams and clients work together. We're an extension of your team, not just a vendor you hire and forget.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Excellence</h3>
+          <p>We hold ourselves to the highest standard — from the quality of our code to the level of service we provide. We don't ship until we're proud of it.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-1">
+          <div class="value-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Customer Focus</h3>
+          <p>Your success is our success. We put your needs first, communicate proactively, and do whatever it takes to ensure you achieve your business objectives.</p>
+        </div>
+        <div class="value-card reveal reveal-delay-2">
+          <div class="value-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>Growth Mindset</h3>
+          <p>We're always learning, always improving. The digital landscape never stands still — and neither do we. We bring that energy to every client engagement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Industries -->
+  <section class="industries-section">
+    <div class="industries-inner">
+      <div class="industries-header reveal">
+        <span class="eyebrow">Our Experience</span>
+        <h2 class="section-title">Industries we <em>serve.</em></h2>
+        <p class="section-sub">We bring tailored digital solutions to businesses across a wide range of sectors.</p>
+      </div>
+      <div class="industries-grid">
+        <div class="ind-card reveal">
+          <i class="fas fa-heartbeat ind-icon"></i>
+          <h4>Healthcare</h4>
+          <p>Digital solutions for clinics, hospitals, and wellness brands that put patients first.</p>
+        </div>
+        <div class="ind-card reveal reveal-delay-1">
+          <i class="fas fa-university ind-icon"></i>
+          <h4>Finance</h4>
+          <p>Secure, compliant platforms for financial services, fintech, and investment firms.</p>
+        </div>
+        <div class="ind-card reveal reveal-delay-2">
+          <i class="fas fa-shopping-bag ind-icon"></i>
+          <h4>Retail & E-Commerce</h4>
+          <p>High-converting online stores and retail experiences that drive real revenue.</p>
+        </div>
+        <div class="ind-card reveal">
+          <i class="fas fa-graduation-cap ind-icon"></i>
+          <h4>Education</h4>
+          <p>Engaging learning platforms and institutional websites for schools and edtech.</p>
+        </div>
+        <div class="ind-card reveal reveal-delay-1">
+          <i class="fas fa-building ind-icon"></i>
+          <h4>Real Estate</h4>
+          <p>Property listing platforms and agent websites that close deals faster.</p>
+        </div>
+        <div class="ind-card reveal reveal-delay-2">
+          <i class="fas fa-cogs ind-icon"></i>
+          <h4>Manufacturing</h4>
+          <p>Industrial websites and workflow tools that connect factory floor to boardroom.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <div class="cta-strip-inner reveal">
+      <h3>Want to work with <em>us?</em></h3>
+      <a href="contact.html" class="btn btn-primary">Let's Talk <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="nav-logo">
+          <div class="logo-box">FTI</div>
+          <span class="logo-text">FTI <span>Digital</span></span>
+        </a>
+        <p class="footer-brand-desc">A dedicated digital agency delivering exceptional web, design, and strategy services from Johannesburg, South Africa.</p>
+        <div class="social-row">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Web Design</a></li>
+          <li><a href="services.html">Web Development</a></li>
+          <li><a href="services.html">Digital Marketing</a></li>
+          <li><a href="services.html">Logo & Branding</a></li>
+          <li><a href="services.html">Cloud Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i> ftidigitalteam@gmail.com</div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i> +27 82 316 3699</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Johannesburg, Gauteng, SA</div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© 2025 FTI Digital. All rights reserved.</p>
+      <p><a href="privacyPolicy.html" style="color:var(--text-dim);margin-right:16px">Privacy Policy</a><a href="termsofservice.html" style="color:var(--text-dim)">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<script src="script.js"></script>
+</body>
+</html>

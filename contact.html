@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — FTI Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Contact Layout ────────────────────────────────────── */
+    .contact-section { position: relative; z-index: 1; padding: 80px 0 100px; }
+    .contact-inner { max-width: 1280px; margin: auto; padding: 0 32px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+
+    /* ── Left Panel ────────────────────────────────────────── */
+    .contact-info { position: sticky; top: 110px; }
+    .contact-info h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 16px; }
+    .contact-info h1 em { font-style: normal; color: var(--blue); }
+    .contact-intro { color: var(--text-mid); font-size: 1rem; line-height: 1.8; margin-bottom: 48px; }
+    .info-items { display: flex; flex-direction: column; gap: 24px; margin-bottom: 40px; }
+    .info-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 20px; border: 1px solid var(--border);
+      border-radius: var(--radius); background: var(--surface);
+      transition: all var(--t) var(--ease);
+    }
+    .info-item:hover { border-color: var(--border-mid); }
+    .info-item-icon {
+      width: 42px; height: 42px; background: var(--blue-glow2); border: 1px solid var(--border-mid);
+      border-radius: var(--radius); display: grid; place-items: center;
+      color: var(--blue); font-size: 0.95rem; flex-shrink: 0;
+    }
+    .info-item-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 4px; }
+    .info-item-value { font-weight: 500; font-size: 0.92rem; }
+    .info-item-note { font-size: 0.78rem; color: var(--text-mid); margin-top: 2px; }
+
+    /* ── Form Panel ────────────────────────────────────────── */
+    .contact-form-wrap {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 48px;
+    }
+    .form-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; margin-bottom: 6px; }
+    .form-sub { color: var(--text-mid); font-size: 0.9rem; margin-bottom: 36px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-mid); margin-bottom: 8px; letter-spacing: 0.04em;
+    }
+    .form-group label .opt { font-weight: 400; color: var(--text-dim); margin-left: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: var(--surface2);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; color: var(--text); font-size: 0.92rem;
+      transition: all var(--t) var(--ease); outline: none; resize: none;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-dim); }
+    .form-group select option { background: var(--surface2); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-glow);
+    }
+    .form-group.has-error input, .form-group.has-error textarea {
+      border-color: #f87171;
+    }
+    .form-error-msg { font-size: 0.78rem; color: #f87171; margin-top: 6px; display: none; }
+    .form-group.has-error .form-error-msg { display: block; }
+
+    .submit-btn { width: 100%; justify-content: center; font-size: 0.95rem; padding: 14px 28px; margin-top: 8px; }
+    .form-note { text-align: center; font-size: 0.78rem; color: var(--text-dim); margin-top: 14px; }
+
+    /* Success State */
+    .form-success-panel {
+      display: none; text-align: center; padding: 60px 20px;
+    }
+    .success-icon {
+      width: 72px; height: 72px; background: rgba(74,222,128,0.12);
+      border: 1px solid rgba(74,222,128,0.3); border-radius: 50%;
+      display: grid; place-items: center; margin: 0 auto 24px;
+      font-size: 1.6rem; color: #4ade80;
+    }
+    .form-success-panel h3 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; margin-bottom: 10px; }
+    .form-success-panel p { color: var(--text-mid); line-height: 1.7; }
+
+    /* ── FAQ Strip ─────────────────────────────────────────── */
+    .faq-section { background: var(--surface); border-top: 1px solid var(--border); position: relative; z-index: 1; padding: 80px 0; }
+    .faq-inner { max-width: 1280px; margin: auto; padding: 0 32px; display: grid; grid-template-columns: 1fr 1.8fr; gap: 80px; align-items: start; }
+    .faq-header h2 { font-family: var(--display); font-weight: 800; font-size: 2rem; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .faq-header h2 em { font-style: normal; color: var(--blue); }
+    .faq-header p { color: var(--text-mid); font-size: 0.9rem; line-height: 1.7; }
+    .faq-list { display: flex; flex-direction: column; gap: 2px; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .faq-question {
+      width: 100%; background: var(--surface); border: none; padding: 20px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.92rem; font-weight: 600; color: var(--text);
+      cursor: pointer; transition: background var(--t) var(--ease); text-align: left; gap: 16px;
+    }
+    .faq-question:hover { background: var(--surface2); }
+    .faq-question i { color: var(--blue); font-size: 0.85rem; transition: transform 0.3s; flex-shrink: 0; }
+    .faq-item.open .faq-question i { transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s var(--ease); }
+    .faq-answer-inner { padding: 0 24px 20px; color: var(--text-mid); font-size: 0.9rem; line-height: 1.75; }
+
+    @media (max-width: 900px) {
+      .contact-inner { grid-template-columns: 1fr; }
+      .contact-info { position: static; }
+      .faq-inner { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-box">FTI</div>
+      <span class="logo-text">FTI <span>Digital</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active nav-cta">Contact Us</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" class="active">Contact Us</a>
+  </div>
+</header>
+
+<main>
+  <section class="contact-section">
+    <div class="contact-inner">
+      <!-- Left: Info -->
+      <div class="contact-info reveal">
+        <span class="eyebrow">Get In Touch</span>
+        <h1>Let's build<br><em>something great.</em></h1>
+        <p class="contact-intro">Have a project in mind or just exploring? Fill in the form and we'll be back in touch within one business day — no pressure, no commitment.</p>
+
+        <div class="info-items">
+          <div class="info-item">
+            <div class="info-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="info-item-label">Location</div>
+              <div class="info-item-value">Johannesburg, Gauteng</div>
+              <div class="info-item-note">South Africa</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="info-item-label">Email</div>
+              <div class="info-item-value">ftidigitalteam@gmail.com</div>
+              <div class="info-item-note">We reply within 24 hours</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="info-item-label">Phone</div>
+              <div class="info-item-value">+27 82 316 3699</div>
+              <div class="info-item-note">Mon–Fri, 9am–6pm SAST</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-item-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div class="info-item-label">WhatsApp</div>
+              <div class="info-item-value">+27 82 316 3699</div>
+              <div class="info-item-note">Quick responses during business hours</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="contact-form-wrap reveal reveal-delay-2">
+        <div id="formWrapper">
+          <div class="form-title">Send us a message</div>
+          <p class="form-sub">Tell us about your project. The more detail, the better our response.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group" id="grp-name">
+                <label for="fname">Name</label>
+                <input type="text" id="fname" placeholder="Your name" required>
+                <div class="form-error-msg">Please enter your name.</div>
+              </div>
+              <div class="form-group" id="grp-email">
+                <label for="femail">Email</label>
+                <input type="email" id="femail" placeholder="you@example.com" required>
+                <div class="form-error-msg">Please enter a valid email.</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fphone">Phone <span class="opt">(optional)</span></label>
+              <input type="tel" id="fphone" placeholder="+27 000 000 000">
+            </div>
+            <div class="form-group">
+              <label for="fservice">Service Interested In</label>
+              <select id="fservice">
+                <option value="" disabled selected>Select a service…</option>
+                <option>Web Design</option>
+                <option>Web Development</option>
+                <option>Mobile App Development</option>
+                <option>Digital Marketing</option>
+                <option>Logo & Branding</option>
+                <option>Cloud Solutions</option>
+                <option>Other / Not Sure Yet</option>
+              </select>
+            </div>
+            <div class="form-group" id="grp-message">
+              <label for="fmessage">Message</label>
+              <textarea id="fmessage" rows="5" placeholder="Tell us about your project, goals, or any questions…" required></textarea>
+              <div class="form-error-msg">Please enter a message.</div>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
+              <span id="submitLabel">Send Message</span>
+              <i class="fas fa-paper-plane" id="submitIcon"></i>
+              <i class="fas fa-spinner fa-spin" id="submitSpinner" style="display:none"></i>
+            </button>
+            <p class="form-note">We typically respond within 1 business day.</p>
+          </form>
+        </div>
+
+        <div class="form-success-panel" id="successPanel">
+          <div class="success-icon"><i class="fas fa-check"></i></div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out to FTI Digital. We've received your message and will get back to you within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common <em>questions.</em></h2>
+        <p>If you don't see what you need, just reach out — we're happy to chat.</p>
+      </div>
+      <div class="faq-list reveal reveal-delay-1">
+        <div class="faq-item">
+          <button class="faq-question">
+            How long does a typical project take?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Timelines vary by scope. A logo project can be completed in 1–2 weeks, a web design project typically takes 3–6 weeks, and full-stack development projects range from 6–16 weeks depending on complexity. We'll give you a detailed timeline in your initial quote.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you work with small businesses and startups?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Absolutely. We love working with startups and small businesses. We understand budget constraints and offer flexible options to help you get started without overcommitting. Growing together with our clients is something we genuinely enjoy.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            What happens after the project launches?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We include a post-launch support period with all our projects. We also offer ongoing maintenance retainers so your digital presence stays fresh, secure, and performant long after go-live. We're a long-term partner, not a one-time vendor.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            How does payment work?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">We typically structure payments with a deposit upfront (usually 50%), followed by milestone-based payments and a final balance on delivery. For larger projects we can discuss a custom payment schedule that works for your budget.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Do you offer free consultations?
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">Yes! Our initial consultations are completely free. We'll take the time to understand your needs, share our thinking, and put together a tailored proposal — all with zero obligation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="nav-logo">
+          <div class="logo-box">FTI</div>
+          <span class="logo-text">FTI <span>Digital</span></span>
+        </a>
+        <p class="footer-brand-desc">A dedicated digital agency delivering exceptional web, design, and strategy services from Johannesburg, South Africa.</p>
+        <div class="social-row">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Web Design</a></li>
+          <li><a href="services.html">Web Development</a></li>
+          <li><a href="services.html">Digital Marketing</a></li>
+          <li><a href="services.html">Logo & Branding</a></li>
+          <li><a href="services.html">Cloud Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i> ftidigitalteam@gmail.com</div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i> +27 82 316 3699</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Johannesburg, Gauteng, SA</div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© 2025 FTI Digital. All rights reserved.</p>
+      <p><a href="privacyPolicy.html" style="color:var(--text-dim);margin-right:16px">Privacy Policy</a><a href="termsofservice.html" style="color:var(--text-dim)">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<script src="script.js"></script>
+<script>
+  // Form logic
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitLabel = document.getElementById('submitLabel');
+  const submitIcon = document.getElementById('submitIcon');
+  const submitSpinner = document.getElementById('submitSpinner');
+  const successPanel = document.getElementById('successPanel');
+  const formWrapper = document.getElementById('formWrapper');
+
+  function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+
+  function validate() {
+    let ok = true;
+    const name = document.getElementById('fname');
+    const email = document.getElementById('femail');
+    const msg = document.getElementById('fmessage');
+    const grpName = document.getElementById('grp-name');
+    const grpEmail = document.getElementById('grp-email');
+    const grpMsg = document.getElementById('grp-message');
+
+    grpName.classList.toggle('has-error', !name.value.trim());
+    grpEmail.classList.toggle('has-error', !validateEmail(email.value));
+    grpMsg.classList.toggle('has-error', !msg.value.trim());
+
+    if (!name.value.trim() || !validateEmail(email.value) || !msg.value.trim()) ok = false;
+    return ok;
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validate()) return;
+    submitLabel.textContent = 'Sending…';
+    submitIcon.style.display = 'none';
+    submitSpinner.style.display = 'inline';
+    submitBtn.disabled = true;
+    setTimeout(() => {
+      formWrapper.style.display = 'none';
+      successPanel.style.display = 'block';
+    }, 1600);
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-answer').style.maxHeight = '0';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        item.querySelector('.faq-answer').style.maxHeight = item.querySelector('.faq-answer-inner').scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+</body>
+</html>

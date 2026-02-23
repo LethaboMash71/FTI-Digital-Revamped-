@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — FTI Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ── Page Hero ─────────────────────────────────────────── */
+    .page-hero {
+      position: relative; z-index: 1;
+      padding: 100px 32px 72px;
+      max-width: 1280px; margin: auto;
+    }
+    .page-hero-content { max-width: 680px; }
+    .hero-rule {
+      height: 1px; margin-top: 64px;
+      background: linear-gradient(to right, var(--blue-dark), transparent);
+    }
+
+    /* ── Filter Bar ────────────────────────────────────────── */
+    .filter-bar {
+      position: relative; z-index: 1;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      position: sticky; top: 72px;
+    }
+    .filter-inner {
+      max-width: 1280px; margin: auto; padding: 16px 32px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-size: 0.82rem; font-weight: 600; padding: 8px 18px;
+      border-radius: 100px; border: 1px solid var(--border);
+      background: transparent; color: var(--text-mid);
+      transition: all var(--t) var(--ease); cursor: pointer;
+    }
+    .filter-btn:hover { border-color: var(--border-mid); color: var(--text); }
+    .filter-btn.active {
+      background: var(--blue); color: var(--bg);
+      border-color: var(--blue); box-shadow: 0 0 16px var(--blue-glow);
+    }
+
+    /* ── Services Grid ─────────────────────────────────────── */
+    .services-section { position: relative; z-index: 1; padding: 64px 0 100px; }
+    .services-inner { max-width: 1280px; margin: auto; padding: 0 32px; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .svc-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px;
+      transition: all var(--t) var(--ease); position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .svc-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--blue); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .svc-card:hover { border-color: var(--border-mid); transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .svc-card:hover::before { transform: scaleX(1); }
+    .svc-card-cat {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-dim); margin-bottom: 20px;
+    }
+    .svc-icon-wrap {
+      width: 54px; height: 54px; border: 1px solid var(--border);
+      border-radius: var(--radius); display: grid; place-items: center;
+      color: var(--blue); font-size: 1.3rem; margin-bottom: 20px;
+      transition: all var(--t) var(--ease);
+    }
+    .svc-card:hover .svc-icon-wrap {
+      background: var(--blue); color: var(--bg);
+      box-shadow: 0 0 20px var(--blue-glow);
+    }
+    .svc-card h3 {
+      font-family: var(--display); font-weight: 700; font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+    .svc-card p { color: var(--text-mid); font-size: 0.92rem; line-height: 1.7; flex: 1; }
+    .svc-list {
+      margin-top: 20px; margin-bottom: 28px;
+      border-top: 1px solid var(--border); padding-top: 20px;
+    }
+    .svc-list li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.875rem; color: var(--text-mid); margin-bottom: 8px;
+    }
+    .svc-list li i { color: var(--blue); font-size: 0.7rem; }
+    .svc-cta {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.85rem; font-weight: 600; color: var(--blue);
+      margin-top: auto;
+      transition: gap var(--t) var(--ease);
+    }
+    .svc-cta:hover { gap: 12px; }
+
+    /* ── Pricing Strip ─────────────────────────────────────── */
+    .pricing-section {
+      background: var(--surface); border-top: 1px solid var(--border);
+      position: relative; z-index: 1; padding: 100px 0;
+    }
+    .pricing-inner { max-width: 1280px; margin: auto; padding: 0 32px; }
+    .pricing-header { margin-bottom: 64px; }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .price-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 40px 36px;
+      position: relative; overflow: hidden;
+      transition: all var(--t) var(--ease);
+    }
+    .price-card.featured {
+      border-color: var(--blue); background: var(--surface3);
+    }
+    .price-card.featured::after {
+      content: 'Most Popular';
+      position: absolute; top: 20px; right: -28px;
+      background: var(--blue); color: var(--bg);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 4px 40px;
+      transform: rotate(45deg);
+    }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .price-card h3 {
+      font-family: var(--display); font-weight: 700; font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .price-card .desc { color: var(--text-mid); font-size: 0.875rem; margin-bottom: 24px; }
+    .price-num {
+      font-family: var(--display); font-weight: 800;
+      font-size: 2.5rem; color: var(--blue); line-height: 1;
+    }
+    .price-from { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 4px; }
+    .price-rule { height: 1px; background: var(--border); margin: 24px 0; }
+    .price-features li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.875rem; color: var(--text-mid); margin-bottom: 10px;
+    }
+    .price-features li i { color: var(--blue); font-size: 0.7rem; }
+    .price-btn { width: 100%; margin-top: 28px; text-align: center; }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid, .pricing-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .services-grid, .pricing-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-box">FTI</div>
+      <span class="logo-text">FTI <span>Digital</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="nav-cta">Contact Us</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html">Home</a>
+    <a href="services.html" class="active">Services</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact Us</a>
+  </div>
+</header>
+
+<main>
+  <!-- Page Hero -->
+  <div class="page-hero">
+    <div class="page-hero-content reveal">
+      <span class="eyebrow">What We Offer</span>
+      <h1 class="section-title">Digital services<br>built for <em>real results.</em></h1>
+      <p class="section-sub">From concept to launch and beyond — everything your brand needs to dominate the digital space, crafted by a team that genuinely cares.</p>
+    </div>
+    <div class="hero-rule"></div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <button class="filter-btn active" data-cat="all">All Services</button>
+      <button class="filter-btn" data-cat="development">Development</button>
+      <button class="filter-btn" data-cat="design">Design</button>
+      <button class="filter-btn" data-cat="marketing">Marketing</button>
+      <button class="filter-btn" data-cat="cloud">Cloud</button>
+    </div>
+  </div>
+
+  <!-- Services Grid -->
+  <section class="services-section">
+    <div class="services-inner">
+      <div class="services-grid" id="servicesGrid">
+
+        <div class="svc-card reveal" data-cat="development">
+          <div class="svc-card-cat">Development</div>
+          <div class="svc-icon-wrap"><i class="fas fa-code"></i></div>
+          <h3>Web Development</h3>
+          <p>Custom websites and full-stack web applications built for performance, security, and long-term scalability.</p>
+          <ul class="svc-list">
+            <li><i class="fas fa-check"></i> Responsive & Mobile-First</li>
+            <li><i class="fas fa-check"></i> E-Commerce Solutions</li>
+            <li><i class="fas fa-check"></i> CMS & API Integration</li>
+            <li><i class="fas fa-check"></i> Ongoing Maintenance Available</li>
+          </ul>
+          <a href="contact.html" class="svc-cta">Get a Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card reveal reveal-delay-1" data-cat="development">
+          <div class="svc-card-cat">Development</div>
+          <div class="svc-icon-wrap"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Mobile App Development</h3>
+          <p>Native and cross-platform apps for iOS and Android that engage your users and deliver real business value.</p>
+          <ul class="svc-list">
+            <li><i class="fas fa-check"></i> iOS & Android</li>
+            <li><i class="fas fa-check"></i> React Native & Flutter</li>
+            <li><i class="fas fa-check"></i> App Store Launch Support</li>
+            <li><i class="fas fa-check"></i> Post-launch Updates</li>
+          </ul>
+          <a href="contact.html" class="svc-cta">Get a Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card reveal reveal-delay-2" data-cat="design">
+          <div class="svc-card-cat">Design</div>
+          <div class="svc-icon-wrap"><i class="fas fa-paint-brush"></i></div>
+          <h3>UI/UX Design</h3>
+          <p>Beautiful, intuitive interfaces that enhance user experience, reduce friction, and drive meaningful conversions.</p>
+          <ul class="svc-list">
+            <li><i class="fas fa-check"></i> Wireframing & Prototyping</li>
+            <li><i class="fas fa-check"></i> User Testing & Research</li>
+            <li><i class="fas fa-check"></i> Design System Creation</li>
+            <li><i class="fas fa-check"></i> Brand-aligned Visuals</li>
+          </ul>
+          <a href="contact.html" class="svc-cta">Get a Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card reveal" data-cat="design">
+          <div class="svc-card-cat">Design</div>
+          <div class="svc-icon-wrap"><i class="fas fa-star"></i></div>
+          <h3>Logo & Branding</h3>
+          <p>Distinctive brand identities crafted to leave a lasting impression. Your logo is your first handshake — we make it unforgettable.</p>
+          <ul class="svc-list">
+            <li><i class="fas fa-check"></i> 3 Unique Concept Designs</li>
+            <li><i class="fas fa-check"></i> Unlimited Revisions</li>
+            <li><i class="fas fa-check"></i> Brand Style Guidelines</li>
+            <li><i class="fas fa-check"></i> All File Formats Included</li>
+          </ul>
+          <a href="contact.html" class="svc-cta">Get a Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card reveal reveal-delay-1" data-cat="marketing">
+          <div class="svc-card-cat">Marketing</div>
+          <div class="svc-icon-wrap"><i class="fas fa-chart-line"></i></div>
+          <h3>Digital Marketing</h3>
+          <p>Data-driven marketing strategies to grow your visibility, attract quality leads, and turn visitors into loyal customers.</p>
+          <ul class="svc-list">
+            <li><i class="fas fa-check"></i> SEO & Search Optimization</li>
+            <li><i class="fas fa-check"></i> Social Media Management</li>
+            <li><i class="fas fa-check"></i> PPC & Ad Campaigns</li>
+            <li><i class="fas fa-check"></i> Analytics & Reporting</li>
+          </ul>
+          <a href="contact.html" class="svc-cta">Get a Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <div class="svc-card reveal reveal-delay-2" data-cat="cloud">
+          <div class="svc-card-cat">Cloud</div>
+          <div class="svc-icon-wrap"><i class="fas fa-cloud"></i></div>
+          <h3>Cloud Solutions</h3>
+          <p>Scalable cloud infrastructure and managed services to optimise your business operations and reduce overheads.</p>
+          <ul class="svc-list">
+            <li><i class="fas fa-check"></i> AWS & Azure Setup</li>
+            <li><i class="fas fa-check"></i> Serverless Architecture</li>
+            <li><i class="fas fa-check"></i> Database Management</li>
+            <li><i class="fas fa-check"></i> Security & Backups</li>
+          </ul>
+          <a href="contact.html" class="svc-cta">Get a Quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing-section">
+    <div class="pricing-inner">
+      <div class="pricing-header reveal">
+        <span class="eyebrow">Transparent Pricing</span>
+        <h2 class="section-title">Simple, honest <em>pricing.</em></h2>
+        <p class="section-sub">No hidden fees, no surprises. Starting prices to help you plan your investment.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <h3>Logo & Branding</h3>
+          <p class="desc">Perfect for startups building their first brand identity.</p>
+          <div class="price-from">Starting from</div>
+          <div class="price-num">R400</div>
+          <div class="price-rule"></div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> 3 Concept Designs</li>
+            <li><i class="fas fa-check"></i> Unlimited Revisions</li>
+            <li><i class="fas fa-check"></i> Brand Style Guide</li>
+            <li><i class="fas fa-check"></i> All File Formats</li>
+          </ul>
+          <div class="price-btn">
+            <a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center">Get Started</a>
+          </div>
+        </div>
+        <div class="price-card featured reveal reveal-delay-1">
+          <h3>Web Design</h3>
+          <p class="desc">Ideal for businesses ready for a professional online presence.</p>
+          <div class="price-from">Starting from</div>
+          <div class="price-num">R4,000</div>
+          <div class="price-rule"></div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> Up to 5 Pages</li>
+            <li><i class="fas fa-check"></i> Mobile-First Design</li>
+            <li><i class="fas fa-check"></i> UI/UX Prototyping</li>
+            <li><i class="fas fa-check"></i> Cross-browser Testing</li>
+            <li><i class="fas fa-check"></i> 30-day Support</li>
+          </ul>
+          <div class="price-btn">
+            <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Get Started</a>
+          </div>
+        </div>
+        <div class="price-card reveal reveal-delay-2">
+          <h3>Web Development</h3>
+          <p class="desc">Full-stack applications for established businesses that need more.</p>
+          <div class="price-from">Starting from</div>
+          <div class="price-num">R15,000</div>
+          <div class="price-rule"></div>
+          <ul class="price-features">
+            <li><i class="fas fa-check"></i> React / Node.js / PHP</li>
+            <li><i class="fas fa-check"></i> Database Integration</li>
+            <li><i class="fas fa-check"></i> REST API Development</li>
+            <li><i class="fas fa-check"></i> Full QA & Testing</li>
+            <li><i class="fas fa-check"></i> Maintenance Available</li>
+          </ul>
+          <div class="price-btn">
+            <a href="contact.html" class="btn btn-ghost" style="width:100%;justify-content:center">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="nav-logo">
+          <div class="logo-box">FTI</div>
+          <span class="logo-text">FTI <span>Digital</span></span>
+        </a>
+        <p class="footer-brand-desc">A dedicated digital agency delivering exceptional web, design, and strategy services from Johannesburg, South Africa.</p>
+        <div class="social-row">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="services.html">Web Design</a></li>
+          <li><a href="services.html">Web Development</a></li>
+          <li><a href="services.html">Digital Marketing</a></li>
+          <li><a href="services.html">Logo & Branding</a></li>
+          <li><a href="services.html">Cloud Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <div class="footer-contact-item"><i class="fas fa-envelope"></i> ftidigitalteam@gmail.com</div>
+        <div class="footer-contact-item"><i class="fas fa-phone"></i> +27 82 316 3699</div>
+        <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i> Johannesburg, Gauteng, SA</div>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© 2025 FTI Digital. All rights reserved.</p>
+      <p><a href="privacyPolicy.html" style="color:var(--text-dim);margin-right:16px">Privacy Policy</a><a href="termsofservice.html" style="color:var(--text-dim)">Terms</a></p>
+    </div>
+  </div>
+</footer>
+
+<button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+<script src="script.js"></script>
+<script>
+  // Filter functionality
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.svc-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      cards.forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.transition = 'opacity 0.3s, transform 0.3s';
+        if (show) {
+          card.style.display = 'flex';
+          setTimeout(() => { card.style.opacity = '1'; card.style.transform = ''; }, 10);
+        } else {
+          card.style.opacity = '0';
+          setTimeout(() => { card.style.display = 'none'; }, 300);
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
